@@ -1,0 +1,16 @@
+node_modules/
+dist/
+dist-ssr/
+*.log
+*.local
+
+# Environment variables
+**/.env
+**/.env.*
+!**/.env.example
+
+# Editor files
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
