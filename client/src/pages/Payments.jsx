@@ -170,7 +170,7 @@ const Payments = () => {
                         </div>
                     </div>
 
-                    <div className="tab-bar" style={{ marginBottom: 14 }}>
+                    <div className="tab-bar tab-bar-pad">
                         <button
                             type="button"
                             className={`tab-pill ${mode === "general" ? "active" : ""}`}

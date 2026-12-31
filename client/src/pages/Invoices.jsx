@@ -138,7 +138,9 @@ const Invoices = () => {
                             </button>
                         </div>
                     </div>
-                    <InvoicePreview ref={previewRef} invoice={selectedInvoice} shopSettings={shopSettings} />
+                    <div className="invoice-preview-wrap">
+                        <InvoicePreview ref={previewRef} invoice={selectedInvoice} shopSettings={shopSettings} />
+                    </div>
                 </div>
             ) : (
                 <div className="products-main-card">

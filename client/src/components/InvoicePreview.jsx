@@ -111,7 +111,7 @@ const InvoicePreview = forwardRef(({ invoice, shopSettings }, ref) => {
                     </div>
                 </div>
 
-                <div style={{ textAlign: "right" }}>
+                <div className="invoice-header-meta" style={{ textAlign: "right" }}>
                     <div
                         style={{
                             fontSize: "11px",
@@ -194,7 +194,7 @@ const InvoicePreview = forwardRef(({ invoice, shopSettings }, ref) => {
                     )}
                 </div>
                 {shop.upiId && (
-                    <div style={{ textAlign: "right" }}>
+                    <div className="invoice-header-meta" style={{ textAlign: "right" }}>
                         <div style={{ fontSize: "11px", fontWeight: 700, color: "#64748b" }}>
                             UPI ID
                         </div>
@@ -206,6 +206,7 @@ const InvoicePreview = forwardRef(({ invoice, shopSettings }, ref) => {
             </div>
 
             {/* Items Table */}
+            <div className="invoice-table-scroll">
             <table
                 style={{
                     width: "100%",
@@ -255,6 +256,7 @@ const InvoicePreview = forwardRef(({ invoice, shopSettings }, ref) => {
                     ))}
                 </tbody>
             </table>
+            </div>
 
             {/* Payment Summary */}
             <div
@@ -312,7 +314,7 @@ const InvoicePreview = forwardRef(({ invoice, shopSettings }, ref) => {
                     )}
                 </div>
 
-                <div style={{ width: "260px", fontSize: "13px" }}>
+                <div className="invoice-totals-box" style={{ width: "260px", fontSize: "13px" }}>
                     <div
                         style={{
                             display: "flex",

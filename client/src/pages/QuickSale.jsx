@@ -297,7 +297,7 @@ const QuickSale = () => {
                         </div>
                     </div>
 
-                    <form onSubmit={handleSaveManualSale}>
+                    <form className="card-body-pad" onSubmit={handleSaveManualSale}>
                         <div className="purchase-form-group">
                             <label>{t("quickSale.manualAmountLabel")} *</label>
                             <input
@@ -341,7 +341,7 @@ const QuickSale = () => {
                             {manualMethod !== "CASH" && (
                                 <input
                                     type="text"
-                                    style={{ marginTop: 8, width: "100%" }}
+                                    className="quick-ref-input"
                                     placeholder={t("payments.refPlaceholder")}
                                     value={manualRef}
                                     onChange={(e) => setManualRef(e.target.value)}
@@ -391,7 +391,7 @@ const QuickSale = () => {
                             </div>
                         </div>
 
-                        <div className="pos-product-grid">
+                        <div className="pos-product-grid pos-grid-pad">
                             {filteredProducts.map((p) => (
                                 <button
                                     key={p._id}
@@ -413,7 +413,7 @@ const QuickSale = () => {
                         </div>
                     </div>
 
-                    <div className="products-main-card billing-cart-card">
+                    <div className="products-main-card billing-cart-card billing-cart-pad">
                         <h3>{t("quickSale.cartTitle")}</h3>
 
                         {cart.length === 0 ? (
@@ -429,8 +429,8 @@ const QuickSale = () => {
                                         item.saleUnit === "gram" || item.saleUnit === "ml" ? 50 : 1;
 
                                     return (
-                                        <div className="quick-cart-item" key={item.productId} style={{ flexWrap: "wrap" }}>
-                                            <div style={{ minWidth: 110 }}>
+                                        <div className="quick-cart-item" key={item.productId}>
+                                            <div className="quick-cart-info">
                                                 <strong>{item.name}</strong>
                                                 <span>
                                                     {formatMoney(item.unitPrice)} / {t(`units.${item.unit}`, item.unit)}
@@ -481,7 +481,7 @@ const QuickSale = () => {
                                                 <Trash2 size={14} />
                                             </button>
                                             {presets.length > 0 && (
-                                                <div className="quick-unit-chips" style={{ width: "100%" }}>
+                                                <div className="quick-unit-chips quick-cart-chips-row">
                                                     {presets.map((pr) => (
                                                         <button
                                                             key={pr.label}
@@ -549,7 +549,7 @@ const QuickSale = () => {
                                 {method !== "CASH" && (
                                     <input
                                         type="text"
-                                        style={{ marginTop: 8, width: "100%" }}
+                                        className="quick-ref-input"
                                         placeholder={t("payments.refPlaceholder")}
                                         value={referenceId}
                                         onChange={(e) => setReferenceId(e.target.value)}
@@ -626,7 +626,9 @@ const QuickSale = () => {
                             </button>
                         </div>
                     </div>
-                    <InvoicePreview ref={receiptRef} invoice={lastReceipt} shopSettings={shopSettings} />
+                    <div className="invoice-preview-wrap">
+                        <InvoicePreview ref={receiptRef} invoice={lastReceipt} shopSettings={shopSettings} />
+                    </div>
                 </div>
             )}
 

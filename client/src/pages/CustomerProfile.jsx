@@ -173,7 +173,7 @@ const CustomerProfile = () => {
             </div>
 
             <div className="products-main-card">
-                <div className="tab-bar no-print">
+                <div className="tab-bar tab-bar-pad no-print">
                     {[
                         { key: "ledger", label: t("customerProfile.tabLedger") },
                         { key: "invoices", label: `${t("customerProfile.tabInvoices")} (${invoices.length})` },

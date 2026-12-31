@@ -132,7 +132,7 @@ const Analytics = () => {
                 <div className="card-header">
                     <h3>{t("analytics.salesVsProfit")}</h3>
                 </div>
-                <div style={{ width: "100%", height: 320 }}>
+                <div className="chart-box">
                     {timeline.length === 0 ? (
                         <div className="empty-state"><h4>{t("common.noData")}</h4></div>
                     ) : (
@@ -156,7 +156,7 @@ const Analytics = () => {
             <div className="analytics-two-col">
                 <div className="dashboard-card">
                     <div className="card-header"><h3>{t("analytics.topQty")}</h3></div>
-                    <div style={{ width: "100%", height: 280 }}>
+                    <div className="chart-box-sm">
                         {topQty.length === 0 ? (
                             <div className="empty-state"><h4>{t("common.noData")}</h4></div>
                         ) : (
@@ -175,7 +175,7 @@ const Analytics = () => {
 
                 <div className="dashboard-card">
                     <div className="card-header"><h3>{t("analytics.paymentDistribution")}</h3></div>
-                    <div style={{ width: "100%", height: 280 }}>
+                    <div className="chart-box-sm">
                         {payBreak.length === 0 ? (
                             <div className="empty-state"><h4>{t("common.noData")}</h4></div>
                         ) : (
@@ -205,7 +205,7 @@ const Analytics = () => {
             <div className="analytics-two-col" style={{ marginTop: 20 }}>
                 <div className="dashboard-card">
                     <div className="card-header"><h3>{t("analytics.topProfit")}</h3></div>
-                    <div style={{ width: "100%", height: 280 }}>
+                    <div className="chart-box-sm">
                         {topProfit.length === 0 ? (
                             <div className="empty-state"><h4>{t("common.noData")}</h4></div>
                         ) : (
@@ -224,7 +224,7 @@ const Analytics = () => {
 
                 <div className="dashboard-card">
                     <div className="card-header"><h3>{t("analytics.topRevenue")}</h3></div>
-                    <div style={{ width: "100%", height: 280 }}>
+                    <div className="chart-box-sm">
                         {topRevenue.length === 0 ? (
                             <div className="empty-state"><h4>{t("common.noData")}</h4></div>
                         ) : (

@@ -468,11 +468,13 @@ const CustomerDashboard = () => {
                                         </button>
                                     </div>
                                 </div>
-                                <InvoicePreview
-                                    ref={invoicePreviewRef}
-                                    invoice={selectedInvoice}
-                                    shopSettings={shopSettings}
-                                />
+                                <div className="invoice-preview-wrap">
+                                    <InvoicePreview
+                                        ref={invoicePreviewRef}
+                                        invoice={selectedInvoice}
+                                        shopSettings={shopSettings}
+                                    />
+                                </div>
                             </>
                         ) : (
                             <>

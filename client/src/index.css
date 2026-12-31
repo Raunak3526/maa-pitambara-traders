@@ -392,21 +392,12 @@ button {
 }
 
 @media (max-width: 700px) {
-    .sidebar {
-        width: 210px;
-    }
-
-    .admin-main {
-        margin-left: 210px;
-        width: calc(100% - 210px);
-    }
-
     .topbar {
-        padding: 0 18px;
+        padding: 0 14px;
     }
 
     .admin-content {
-        padding: 20px;
+        padding: 16px;
     }
 
     .dashboard-header {
@@ -3088,8 +3079,13 @@ body {
         margin-left: 0 !important;
         width: 100% !important;
     }
-    .admin-content {
+    .admin-content,
+    .customer-content,
+    .invoice-preview-wrap,
+    .products-table-wrapper,
+    .invoice-table-scroll {
         padding: 0 !important;
+        overflow: visible !important;
     }
     body {
         background: #ffffff !important;
@@ -3098,5 +3094,1097 @@ body {
         border: none !important;
         box-shadow: none !important;
         padding: 10px !important;
+        max-width: none !important;
+    }
+}
+
+/* ============================================================
+   COMPREHENSIVE RESPONSIVE & UI/UX POLISH LAYER
+   Strictly visual/responsive — zero functional changes
+   ============================================================ */
+
+html,
+body {
+    max-width: 100%;
+    overflow-x: hidden;
+    -webkit-text-size-adjust: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+    font-family: inherit;
+}
+
+img {
+    max-width: 100%;
+}
+
+/* Prevent flex/grid children from forcing horizontal page overflow */
+.admin-layout,
+.admin-main,
+.admin-content,
+.customer-portal,
+.customer-content,
+.dashboard-page,
+.products-page,
+.purchases-page,
+.dashboard-card,
+.products-main-card,
+.purchase-form-card,
+.purchase-history-card,
+.chat-sidebar,
+.chat-panel,
+.billing-grid > *,
+.analytics-two-col > *,
+.purchase-layout > *,
+.profile-grid > *,
+.dashboard-grid > *,
+.sale-row > div:first-child {
+    min-width: 0;
+}
+
+.admin-main {
+    max-width: 100%;
+}
+
+.admin-content {
+    max-width: 100%;
+    overflow-x: clip;
+}
+
+.customer-content {
+    overflow-x: clip;
+}
+
+/* Sticky crisp topbar */
+.topbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    min-height: 74px;
+    height: auto;
+    padding: 10px 28px;
+    gap: 12px;
+}
+
+.topbar-left,
+.topbar-brand-group {
+    min-width: 0;
+    flex: 1 1 auto;
+}
+
+.topbar-left > div,
+.topbar-brand-group > div {
+    min-width: 0;
+}
+
+.topbar-welcome,
+.topbar h2 {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.topbar-right {
+    flex-shrink: 0;
+    gap: 12px;
+}
+
+.topbar-right .theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 34px;
+    min-height: 34px;
+    border-radius: 8px !important;
+}
+
+.mobile-menu-btn {
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    border-color: var(--border);
+    background: var(--surface);
+    color: var(--text);
+}
+
+.mobile-menu-btn:hover {
+    background: var(--bg);
+}
+
+/* Consistent sidebar polish */
+.sidebar {
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+}
+
+.sidebar-logo-row > div {
+    min-width: 0;
+}
+
+.sidebar-logo h2,
+.sidebar-logo span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.sidebar-close-btn {
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    flex-shrink: 0;
+}
+
+.sidebar-close-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.sidebar-link {
+    min-height: 42px;
+}
+
+.sidebar-link svg {
+    flex-shrink: 0;
+}
+
+.sidebar-link span {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Page headers consistency (fixes missing flex on purchases/expenses/notifications) */
+.purchases-page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.dashboard-header {
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.dashboard-header h1,
+.products-page-header h1,
+.purchases-page-header h1 {
+    font-size: clamp(22px, 2.6vw, 30px);
+    line-height: 1.2;
+    word-break: break-word;
+}
+
+.products-page-header h1 svg,
+.purchases-page-header h1 svg {
+    vertical-align: -4px;
+}
+
+/* Safe card header wrapping */
+.card-header {
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+}
+
+.card-header > div {
+    min-width: 0;
+}
+
+.money-in-badge {
+    white-space: normal;
+    text-align: center;
+}
+
+/* Helper layout padding classes */
+.card-body-pad {
+    padding: 20px 22px;
+}
+
+.pos-grid-pad {
+    padding: 16px 20px 20px;
+}
+
+.billing-cart-pad {
+    padding: 20px;
+}
+
+.tab-bar-pad {
+    padding: 16px 20px 0;
+}
+
+.report-sheet-pad {
+    padding: 20px;
+}
+
+.report-sheet-pad .products-table th,
+.report-sheet-pad .products-table td {
+    color: #0f172a;
+    border-bottom-color: #e2e8f0;
+}
+
+.report-sheet-pad .products-table th {
+    color: #475569;
+}
+
+.report-sheet-header {
+    border-bottom: 2px solid #1e3a8a;
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+}
+
+.activity-meta-bar {
+    padding: 10px 22px 0;
+    font-size: 12.5px;
+    color: var(--muted);
+}
+
+.info-banner {
+    margin-bottom: 16px;
+    padding: 12px 16px;
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    border-radius: 10px;
+    color: #1e40af;
+    font-size: 13.5px;
+}
+
+[data-theme="dark"] .info-banner {
+    background: rgba(37, 99, 235, 0.14);
+    border-color: rgba(96, 165, 250, 0.35);
+    color: #bfdbfe;
+}
+
+.inline-warning-box {
+    background: #fef3c7;
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #fcd34d;
+}
+
+.inline-warning-box label {
+    color: #92400e !important;
+}
+
+[data-theme="dark"] .inline-warning-box {
+    background: rgba(245, 158, 11, 0.14);
+    border-color: rgba(245, 158, 11, 0.4);
+}
+
+[data-theme="dark"] .inline-warning-box label {
+    color: #fde68a !important;
+}
+
+.profile-readonly-grid {
+    padding: 18px 22px;
+}
+
+.profile-readonly-val {
+    font-weight: 600;
+    padding: 6px 0;
+    color: var(--text);
+    word-break: break-word;
+}
+
+.profile-summary-card {
+    padding: 20px 22px;
+}
+
+.profile-pw-form {
+    padding: 20px 22px;
+}
+
+.profile-edit-form {
+    padding: 20px 22px;
+}
+
+/* Form button icon alignment */
+.purchase-submit-button,
+.modal-cancel-button,
+.primary-action,
+.secondary-action,
+.logout-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    white-space: nowrap;
+}
+
+.purchase-submit-button {
+    width: 100%;
+}
+
+/* Ensure selects/inputs inside purchase-form-group look sharp in dark mode */
+.purchase-form-group input[type="file"] {
+    height: auto;
+    padding: 8px 10px;
+}
+
+.product-filters {
+    flex-wrap: wrap;
+}
+
+.product-filters input[type="date"] {
+    height: 38px;
+    padding: 0 10px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--input-bg);
+    color: var(--text);
+    font-size: 12px;
+    outline: none;
+}
+
+.product-filters input[type="date"]:focus {
+    border-color: #6366f1;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.08);
+}
+
+/* Billing & QuickSale improvements */
+.cart-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.compact-table th,
+.compact-table td {
+    padding: 10px 10px;
+}
+
+.unit-inline-group {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+}
+
+.unit-inline-group input {
+    min-width: 0;
+    flex: 1 1 auto;
+}
+
+.quick-ref-input {
+    margin-top: 8px;
+    width: 100%;
+    height: 38px;
+    padding: 0 11px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--input-bg);
+    color: var(--text);
+    font-size: 13px;
+    outline: none;
+}
+
+.quick-ref-input:focus {
+    border-color: #6366f1;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.08);
+}
+
+.quick-cart-item {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 10px;
+    padding: 10px 12px;
+}
+
+.quick-cart-info {
+    flex: 1 1 130px;
+    min-width: 0;
+}
+
+.quick-cart-info strong {
+    display: block;
+    font-size: 13.5px;
+    word-break: break-word;
+}
+
+.quick-cart-chips-row {
+    width: 100%;
+    margin-top: 2px;
+}
+
+.quick-pay-mode-row {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+}
+
+.quick-pay-mode-row label {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    cursor: pointer;
+}
+
+.quick-pay-links {
+    flex-wrap: wrap;
+}
+
+.split-pay-header label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+}
+
+.split-pay-row select,
+.split-pay-row input {
+    background: var(--input-bg);
+    color: var(--text);
+    border-color: var(--border);
+    min-width: 0;
+}
+
+.inline-num-input {
+    background: var(--input-bg);
+    color: var(--text);
+    border-color: var(--border);
+}
+
+.qty-stepper {
+    border-color: var(--border);
+    background: var(--surface);
+    flex-shrink: 0;
+}
+
+.qty-stepper button {
+    background: var(--bg);
+    color: var(--text);
+    min-width: 30px;
+    min-height: 30px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.qty-stepper input {
+    background: var(--input-bg);
+    color: var(--text);
+    min-height: 30px;
+}
+
+.report-total-pill {
+    min-width: 120px;
+    flex: 1 1 130px;
+}
+
+/* Invoice preview responsive container */
+.invoice-preview-wrap {
+    padding: 16px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.invoice-table-scroll {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    margin-bottom: 18px;
+}
+
+.invoice-table-scroll table {
+    margin-bottom: 0 !important;
+    min-width: 480px;
+}
+
+.invoice-totals-box {
+    width: 260px;
+    max-width: 100%;
+    flex: 1 1 220px;
+}
+
+/* Sales rows spacing */
+.sale-row {
+    gap: 12px;
+}
+
+.sale-row strong {
+    word-break: break-word;
+}
+
+.sale-right {
+    flex-shrink: 0;
+}
+
+/* Smooth horizontal table scrolling */
+.products-table-wrapper,
+.purchase-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* Dark mode tweaks for dashboard & quick actions & charts */
+[data-theme="dark"] .kpi-card h2,
+[data-theme="dark"] .pay-card strong,
+[data-theme="dark"] .quick-mode-btn:not(.active),
+[data-theme="dark"] .bill-status-strip,
+[data-theme="dark"] .invoice-preview-wrap {
+    color: var(--text);
+}
+
+[data-theme="dark"] .quick-actions button:hover {
+    background: rgba(37, 99, 235, 0.14);
+    border-color: rgba(96, 165, 250, 0.4);
+}
+
+[data-theme="dark"] .money-in-badge {
+    background: rgba(22, 163, 74, 0.2);
+    color: #86efac;
+}
+
+[data-theme="dark"] .chat-list-item:hover {
+    background: rgba(255, 255, 255, 0.04);
+}
+
+[data-theme="dark"] .chat-list-item.active {
+    background: rgba(37, 99, 235, 0.18);
+}
+
+[data-theme="dark"] .chat-bubble {
+    border-color: var(--border);
+}
+
+[data-theme="dark"] .report-total-pill {
+    background: #f1f5f9;
+    color: #0f172a;
+}
+
+[data-theme="dark"] .recharts-cartesian-axis-tick-value {
+    fill: #94a3b8;
+}
+
+[data-theme="dark"] .recharts-default-tooltip {
+    background-color: #1e293b !important;
+    border-color: #334155 !important;
+    color: #f8fafc !important;
+}
+
+/* Auth pages top controls safe positioning */
+.login-page,
+.register-page {
+    padding: 72px 16px 28px;
+    align-items: center;
+}
+
+.register-page {
+    align-items: flex-start;
+}
+
+@media (min-height: 820px) {
+    .register-page {
+        align-items: center;
+    }
+}
+
+.auth-top-controls {
+    top: 14px;
+    right: 16px;
+}
+
+/* Analytics chart container */
+.chart-box {
+    width: 100%;
+    height: 300px;
+    min-width: 0;
+}
+
+.chart-box-sm {
+    width: 100%;
+    height: 270px;
+    min-width: 0;
+}
+
+/* ============================================================
+   RESPONSIVE BREAKPOINTS
+   ============================================================ */
+
+/* Laptops & large tablets */
+@media (max-width: 1200px) {
+    .admin-content {
+        padding: 24px;
+    }
+    .kpi-grid-5 {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .purchase-layout {
+        grid-template-columns: 330px minmax(0, 1fr);
+    }
+}
+
+/* Tablets */
+@media (max-width: 1050px) {
+    .purchase-layout {
+        grid-template-columns: 1fr;
+    }
+    .billing-grid,
+    .analytics-two-col {
+        grid-template-columns: 1fr;
+    }
+    .product-summary-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .kpi-grid-5 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Mobile drawer transition & mobile layout (<= 900px) */
+@media (max-width: 900px) {
+    .sidebar {
+        width: min(280px, 84vw);
+        max-width: 280px;
+        box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
+        transform: translateX(-100%);
+    }
+    .sidebar.open {
+        transform: translateX(0);
+    }
+    .sidebar-backdrop {
+        display: block;
+        position: fixed;
+        inset: 0;
+        background: rgba(15, 23, 42, 0.55);
+        backdrop-filter: blur(2px);
+        z-index: 50;
+    }
+    .admin-content {
+        padding: 18px;
+    }
+    .customer-content {
+        padding: 18px 16px 36px;
+    }
+    .topbar {
+        padding: 8px 14px;
+        min-height: 64px;
+        gap: 10px;
+    }
+    .topbar-right {
+        gap: 8px;
+    }
+    .topbar h2 {
+        font-size: 16px;
+    }
+    .user-info-btn {
+        padding: 2px;
+    }
+    .logout-button {
+        padding: 8px 10px;
+        min-height: 36px;
+    }
+    .chat-shell {
+        min-height: auto;
+    }
+    .chat-sidebar .chat-list {
+        max-height: 210px;
+    }
+    .chat-messages {
+        min-height: 260px;
+        max-height: 55vh;
+        padding: 14px;
+    }
+    .chat-bubble {
+        max-width: 85%;
+    }
+    .profile-grid {
+        grid-template-columns: 1fr;
+    }
+    .products-table th,
+    .products-table td,
+    .purchase-table th,
+    .purchase-table td {
+        padding: 12px 14px;
+    }
+}
+
+/* Large phones & small tablets (<= 650px) */
+@media (max-width: 650px) {
+    .admin-content {
+        padding: 14px 12px 24px;
+    }
+    .customer-content {
+        padding: 14px 12px 28px;
+    }
+    .dashboard-header,
+    .products-page-header,
+    .purchases-page-header {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+        margin-bottom: 18px;
+    }
+    .header-btn-group {
+        width: 100%;
+    }
+    .header-btn-group > button,
+    .header-btn-group > select {
+        flex: 1 1 auto;
+        min-height: 40px;
+    }
+    .products-page-header > .primary-action {
+        width: 100%;
+        min-height: 42px;
+    }
+    .kpi-grid-5 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+    .kpi-card {
+        padding: 14px;
+    }
+    .kpi-card h2 {
+        font-size: 19px;
+    }
+    .payment-breakdown-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+    .pay-card {
+        padding: 12px;
+    }
+    .pay-card strong {
+        font-size: 16px;
+    }
+    .product-summary-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+    .product-summary-card {
+        padding: 13px;
+        gap: 10px;
+    }
+    .product-summary-card strong {
+        font-size: 17px;
+    }
+    .summary-icon {
+        width: 36px;
+        height: 36px;
+        flex-shrink: 0;
+    }
+    .dashboard-card {
+        padding: 16px;
+        min-height: auto;
+    }
+    .products-toolbar {
+        padding: 14px 16px;
+        gap: 12px;
+        align-items: stretch;
+        flex-direction: column;
+    }
+    .product-search {
+        width: 100% !important;
+        max-width: none !important;
+    }
+    .product-filters {
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .product-filters select,
+    .product-filters input[type="date"],
+    .product-filters button {
+        width: 100%;
+        min-height: 40px;
+    }
+    .filter-pills {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        padding-bottom: 4px;
+        width: 100%;
+        scrollbar-width: none;
+    }
+    .filter-pills::-webkit-scrollbar {
+        display: none;
+    }
+    .filter-pills .tab-pill {
+        flex-shrink: 0;
+        min-height: 36px;
+    }
+    .custom-date-row {
+        width: 100%;
+    }
+    .custom-date-row input {
+        flex: 1 1 130px;
+        min-width: 0;
+        min-height: 40px;
+    }
+    .custom-date-row button {
+        width: 100%;
+        min-height: 40px;
+    }
+    .customer-tabs {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        padding-bottom: 6px;
+        scrollbar-width: none;
+    }
+    .customer-tabs::-webkit-scrollbar {
+        display: none;
+    }
+    .customer-tabs button {
+        flex-shrink: 0;
+        white-space: nowrap;
+        min-height: 40px;
+        padding: 8px 13px;
+    }
+    .pos-product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        max-height: 400px;
+    }
+    .pos-grid-pad {
+        padding: 12px 14px 16px;
+    }
+    .billing-cart-pad,
+    .card-body-pad,
+    .profile-summary-card,
+    .profile-readonly-grid,
+    .profile-edit-form,
+    .profile-pw-form,
+    .report-sheet-pad {
+        padding: 15px 14px;
+    }
+    .purchase-form-card form {
+        padding: 16px 14px;
+    }
+    .purchase-card-header {
+        padding: 16px 14px;
+    }
+    .tab-bar-pad {
+        padding: 12px 14px 0;
+    }
+    .activity-meta-bar {
+        padding: 10px 14px 0;
+    }
+    .quick-mode-switch {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
+    .quick-mode-btn {
+        justify-content: center;
+        padding: 10px 10px;
+        font-size: 13px;
+    }
+    .split-pay-row {
+        grid-template-columns: 1fr 1fr;
+    }
+    .catalog-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        padding: 14px;
+        gap: 10px;
+    }
+    .catalog-card {
+        padding: 12px;
+    }
+    .notification-list {
+        padding: 14px;
+    }
+    .notification-card-top {
+        flex-wrap: wrap;
+    }
+    .chat-start-bar {
+        flex-wrap: wrap;
+        width: 100%;
+    }
+    .chat-start-bar select {
+        flex: 1 1 180px;
+        min-width: 0;
+    }
+    .chat-start-bar button {
+        flex: 0 0 auto;
+        min-height: 40px;
+    }
+    .chat-input-bar {
+        padding: 10px 12px;
+        gap: 8px;
+    }
+    .chat-input-bar button {
+        padding: 0 14px;
+        min-height: 40px;
+    }
+    .comm-btn-stack > button {
+        min-width: 0;
+        flex: 1 1 100%;
+        min-height: 42px;
+    }
+    .report-filter-grid {
+        grid-template-columns: 1fr;
+    }
+    .invoice-preview-wrap {
+        padding: 10px 8px;
+    }
+    .mpt-invoice-sheet {
+        padding: 16px 14px !important;
+    }
+    .invoice-header-meta,
+    .invoice-upi-box {
+        text-align: left !important;
+    }
+    .invoice-totals-box {
+        width: 100% !important;
+    }
+    .chart-box {
+        height: 250px;
+    }
+    .chart-box-sm {
+        height: 230px;
+    }
+    .product-modal-overlay {
+        align-items: center;
+        padding: 12px;
+    }
+    .product-modal {
+        max-height: calc(100vh - 24px);
+        max-height: calc(100dvh - 24px);
+    }
+    .product-modal-header {
+        padding: 16px;
+        gap: 12px;
+    }
+    .product-modal form {
+        padding: 16px;
+    }
+    .icon-action {
+        min-width: 34px;
+        min-height: 34px;
+    }
+    .table-pill-btn {
+        min-height: 34px;
+        padding: 6px 11px;
+    }
+    .quick-actions {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+    .quick-actions button {
+        min-height: 44px;
+        font-size: 13px;
+    }
+    .topbar-logo-img {
+        width: 32px;
+        height: 32px;
+    }
+    .lang-switcher {
+        padding: 3px 4px;
+        gap: 2px;
+    }
+    .lang-btn {
+        padding: 4px 7px;
+        font-size: 11.5px;
+    }
+    .login-card,
+    .register-card {
+        padding: 24px 18px;
+    }
+}
+
+/* Normal & Small Mobile Phones (<= 430px) */
+@media (max-width: 430px) {
+    .topbar-welcome {
+        font-size: 11px;
+    }
+    .topbar h2 {
+        font-size: 14px;
+    }
+    .topbar-logo-img {
+        display: none;
+    }
+    .lang-icon {
+        display: none;
+    }
+    .kpi-grid-5,
+    .product-summary-grid,
+    .catalog-grid {
+        grid-template-columns: 1fr;
+    }
+    .quick-mode-switch {
+        grid-template-columns: 1fr;
+    }
+    .pos-product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+    }
+    .pos-product-card {
+        padding: 10px;
+    }
+    .pos-prod-name {
+        font-size: 12.5px;
+    }
+    .pos-prod-price {
+        font-size: 14.5px;
+    }
+    .sale-row {
+        flex-wrap: wrap;
+        align-items: flex-start;
+    }
+    .sale-right {
+        align-items: flex-start;
+    }
+    .bill-status-strip {
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+    .auth-top-controls {
+        top: 10px;
+        right: 12px;
+        gap: 6px;
+    }
+    .user-avatar-sm,
+    .user-avatar-fallback {
+        width: 30px;
+        height: 30px;
+        font-size: 12px;
+    }
+}
+
+/* Tiny Mobile Phones (<= 360px) */
+@media (max-width: 360px) {
+    .topbar {
+        padding: 8px 10px;
+        gap: 6px;
+    }
+    .topbar-right {
+        gap: 5px;
+    }
+    .topbar h2 {
+        font-size: 13px;
+    }
+    .payment-breakdown-grid,
+    .quick-actions,
+    .split-pay-row {
+        grid-template-columns: 1fr;
+    }
+    .pos-product-grid {
+        grid-template-columns: 1fr;
+    }
+    .admin-content,
+    .customer-content {
+        padding: 10px 8px 20px;
+    }
+}
+
+/* Large desktop monitors (>= 1600px) */
+@media (min-width: 1600px) {
+    .admin-content {
+        padding: 36px 44px;
+    }
+    .products-page,
+    .purchases-page,
+    .dashboard-page {
+        max-width: 1580px;
+        margin: 0 auto;
     }
 }

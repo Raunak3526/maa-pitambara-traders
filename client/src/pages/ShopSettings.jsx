@@ -73,7 +73,7 @@ const ShopSettings = () => {
                 </div>
             </div>
 
-            <form className="products-main-card" style={{ maxWidth: 820 }} onSubmit={handleSubmit}>
+            <form className="products-main-card card-body-pad" style={{ maxWidth: 820 }} onSubmit={handleSubmit}>
                 <div className="purchase-form-row">
                     <div className="purchase-form-group">
                         <label>{t("settings.shopName")} *</label>

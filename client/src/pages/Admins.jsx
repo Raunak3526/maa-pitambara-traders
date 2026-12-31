@@ -154,7 +154,7 @@ const Admins = () => {
             </div>
 
             {!isSuperAdmin && (
-                <div className="products-main-card" style={{ marginBottom: 16, padding: "12px 16px", background: "#eff6ff", borderColor: "#bfdbfe", color: "#1e40af" }}>
+                <div className="info-banner">
                     {t("admins.superAdminOnly")}
                 </div>
             )}

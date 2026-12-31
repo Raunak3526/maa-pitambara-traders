@@ -385,7 +385,7 @@ const Billing = () => {
                         </div>
                     </div>
 
-                    <div className="pos-product-grid">
+                    <div className="pos-product-grid pos-grid-pad">
                         {filteredProducts.map((p) => {
                             const disabled = p.stockQuantity <= 0;
                             return (
@@ -411,7 +411,7 @@ const Billing = () => {
                 </div>
 
                 {/* Right: Invoice Builder */}
-                <form className="products-main-card billing-cart-card" onSubmit={handleSubmit}>
+                <form className="products-main-card billing-cart-card billing-cart-pad" onSubmit={handleSubmit}>
                     <div className="purchase-form-group">
                         <label>{t("billing.selectCustomer")} *</label>
                         <select

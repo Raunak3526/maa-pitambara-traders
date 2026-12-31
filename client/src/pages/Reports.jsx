@@ -117,7 +117,7 @@ const Reports = () => {
                 </div>
             </div>
 
-            <div className="products-main-card no-print" style={{ marginBottom: 18 }}>
+            <div className="products-main-card card-body-pad no-print" style={{ marginBottom: 18 }}>
                 <div className="report-filter-grid">
                     <div className="purchase-form-group" style={{ margin: 0 }}>
                         <label>{t("reports.selectReport")}</label>
@@ -165,8 +165,8 @@ const Reports = () => {
                 {loading ? (
                     <div className="dashboard-loading">{t("common.loading")}</div>
                 ) : report ? (
-                    <div style={{ padding: 8 }}>
-                        <div style={{ borderBottom: "2px solid #1e3a8a", paddingBottom: 12, marginBottom: 14 }}>
+                    <div className="report-sheet-pad">
+                        <div className="report-sheet-header">
                             <h2 style={{ color: "#1e3a8a", margin: 0 }}>{t("brand.name")}</h2>
                             <div style={{ fontSize: 16, fontWeight: 700, marginTop: 4 }}>
                                 {t(`reports.types.${type}`, report.title)}

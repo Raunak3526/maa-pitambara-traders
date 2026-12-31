@@ -147,7 +147,7 @@ const ProfilePanel = () => {
     return (
         <div className="profile-grid">
             {/* Left summary card */}
-            <div className="products-main-card">
+            <div className="products-main-card profile-summary-card">
                 <div className="profile-avatar-wrap">
                     {displayPhoto ? (
                         <img
@@ -234,30 +234,30 @@ const ProfilePanel = () => {
                     </div>
 
                     {!editing ? (
-                        <div className="purchase-form-row" style={{ marginTop: 8 }}>
+                        <div className="purchase-form-row profile-readonly-grid">
                             <div className="purchase-form-group">
                                 <label>{t("profile.fullName")}</label>
-                                <div style={{ fontWeight: 600, padding: "8px 0" }}>{user?.name || "-"}</div>
+                                <div className="profile-readonly-val">{user?.name || "-"}</div>
                             </div>
                             <div className="purchase-form-group">
                                 <label>{t("profile.mobile")}</label>
-                                <div style={{ fontWeight: 600, padding: "8px 0" }}>{user?.phone || "-"}</div>
+                                <div className="profile-readonly-val">{user?.phone || "-"}</div>
                             </div>
                             <div className="purchase-form-group">
                                 <label>{t("profile.email")}</label>
-                                <div style={{ fontWeight: 600, padding: "8px 0" }}>{user?.email || "-"}</div>
+                                <div className="profile-readonly-val">{user?.email || "-"}</div>
                             </div>
                             <div className="purchase-form-group">
                                 <label>{t("profile.address")}</label>
-                                <div style={{ fontWeight: 600, padding: "8px 0" }}>{user?.address || "-"}</div>
+                                <div className="profile-readonly-val">{user?.address || "-"}</div>
                             </div>
                             <div className="purchase-form-group">
                                 <label>{t("profile.landmark")}</label>
-                                <div style={{ fontWeight: 600, padding: "8px 0" }}>{user?.landmark || "-"}</div>
+                                <div className="profile-readonly-val">{user?.landmark || "-"}</div>
                             </div>
                         </div>
                     ) : (
-                        <form onSubmit={handleSaveProfile}>
+                        <form className="profile-edit-form" onSubmit={handleSaveProfile}>
                             <div className="purchase-form-row">
                                 <div className="purchase-form-group">
                                     <label>{t("profile.fullName")} *</label>
@@ -281,8 +281,8 @@ const ProfilePanel = () => {
                             </div>
 
                             {phoneChanged && (
-                                <div className="purchase-form-group" style={{ background: "#fef3c7", padding: 12, borderRadius: 8, border: "1px solid #fcd34d" }}>
-                                    <label style={{ color: "#92400e" }}>{t("profile.phoneChangedVerify")} *</label>
+                                <div className="purchase-form-group inline-warning-box">
+                                    <label>{t("profile.phoneChangedVerify")} *</label>
                                     <input
                                         type="password"
                                         placeholder={t("profile.verifyPasswordForPhone")}
@@ -357,7 +357,7 @@ const ProfilePanel = () => {
                         </div>
                     </div>
 
-                    <form onSubmit={handleChangePassword}>
+                    <form className="profile-pw-form" onSubmit={handleChangePassword}>
                         <div className="purchase-form-row">
                             <div className="purchase-form-group">
                                 <label>{t("profile.currentPassword")} *</label>

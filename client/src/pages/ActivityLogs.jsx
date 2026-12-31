@@ -152,7 +152,7 @@ const ActivityLogs = () => {
                     </div>
                 </div>
 
-                <div style={{ fontSize: 12.5, color: "#64748b", marginBottom: 10 }}>
+                <div className="activity-meta-bar">
                     {logs.length} {t("activityLogs.totalEntries")}
                 </div>
 
